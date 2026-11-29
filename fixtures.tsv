@@ -1,0 +1,12 @@
+fixture	input	expected
+F1	A lookup fails before a later lookup resolves the same request.	Keep both outcomes and distinguish a stale tool from the current tool.
+F2	A branch changes its read set with an unchanged output, then changes its output.	Stop propagation at the equal output and report the later change.
+F3	A claim has two independent supporting facts and one is revoked.	The old cut still sees both supports. The new cut loses the revoked support and retains the claim through its other support.
+F4	Two facts depend on each other with no independent support.	Reject self-support.
+F5	A scoped claim is paired with verdicts that differ in environment, subject, checker, or axiom set.	Report edge scope and leave the verdict join unresolved.
+F6	The digest supplied with otherwise well-formed bytes belongs to different bytes.	Record cid_mismatch against the claimed identity.
+F7	A small declaration is paired with a verdict in its exact context.	Join the verdict.
+F8	A workflow finishes and a later delivery carries a new proof object.	Expose the proof object at its delivery cut.
+F9	A source path has a missing record, a checker rejection, and a resource failure.	Report the three outcomes separately.
+F10	A proposed kind lacks a registered schema.	Record unregistered_kind.
+F11	A payload for a registered kind violates its canonical form.	Record canonical_form_violation.
